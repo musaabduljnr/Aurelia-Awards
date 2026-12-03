@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 280 33% 98%;
+    --foreground: 240 6% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 11%;
+    --primary: 43 100% 23%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 39%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 288 22% 96%;
+    --muted-foreground: 240 5% 40%;
+    --accent: 288 22% 96%;
+    --accent-foreground: 240 6% 11%;
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 26% 75%;
+    --input: 38 26% 75%;
+    --ring: 43 100% 23%;
+    --radius: 0.5rem;
+  }
+
+  .public-dark {
+    --background: 240 8% 8%;
+    --foreground: 230 10% 90%;
+    --card: 240 9% 6%;
+    --card-foreground: 230 10% 90%;
+    --popover: 240 6% 11%;
+    --popover-foreground: 230 10% 90%;
+    --primary: 43 83% 61%;
+    --primary-foreground: 240 8% 8%;
+    --secondary: 220 34% 80%;
+    --secondary-foreground: 240 8% 8%;
+    --muted: 250 4% 21%;
+    --muted-foreground: 40 12% 65%;
+    --accent: 250 4% 21%;
+    --accent-foreground: 230 10% 90%;
+    --destructive: 6 100% 84%;
+    --destructive-foreground: 240 8% 8%;
+    --border: 40 19% 25%;
+    --input: 40 19% 25%;
+    --ring: 43 83% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
