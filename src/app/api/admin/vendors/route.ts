@@ -68,9 +68,9 @@ export async function POST(request: Request) {
       .insert({
         vendor_code: input.vendorCode,
         name: input.name,
-        phone: input.phone,
+        phone: input.phone ?? null,
         whatsapp: input.whatsapp,
-        email: input.email ?? null,
+        email: input.email,
         location: input.location ?? null,
         notes: input.notes ?? null,
         is_active: input.isActive,

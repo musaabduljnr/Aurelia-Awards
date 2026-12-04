@@ -39,7 +39,7 @@ export interface AuthenticatedContext {
 export interface Vendor {
   id: string;
   name: string;
-  phone: string;
+  email: string | null;
   whatsapp: string;
   location: string | null;
   isActive: boolean;

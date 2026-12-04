@@ -52,9 +52,9 @@ export const vendorSchema = z.object({
     .min(3)
     .max(32),
   name: z.string().trim().min(2).max(140),
-  phone: z.string().trim().min(5).max(40),
+  email: z.string().trim().email(),
   whatsapp: z.string().trim().min(5).max(40),
-  email: z.string().trim().email().optional().nullable(),
+  phone: z.string().trim().max(40).optional().nullable(),
   location: z.string().trim().max(200).optional().nullable(),
   notes: z.string().trim().max(1000).optional().nullable(),
   isActive: z.boolean().default(true),

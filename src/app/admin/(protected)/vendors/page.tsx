@@ -11,9 +11,8 @@ interface VendorRow {
   id: string;
   vendor_code: string;
   name: string;
-  phone: string;
-  whatsapp: string;
   email: string | null;
+  whatsapp: string;
   location: string | null;
   notes: string | null;
   is_active: boolean;
@@ -30,9 +29,8 @@ export default function AdminVendorsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [vendorCode, setVendorCode] = useState("");
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
   const [location, setLocation] = useState("");
   const [notice, setNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
@@ -55,9 +53,8 @@ export default function AdminVendorsPage() {
     setEditingId(v.id);
     setVendorCode(v.vendor_code);
     setName(v.name);
-    setPhone(v.phone);
-    setWhatsapp(v.whatsapp);
     setEmail(v.email ?? "");
+    setWhatsapp(v.whatsapp);
     setLocation(v.location ?? "");
   }
 
@@ -65,9 +62,8 @@ export default function AdminVendorsPage() {
     setEditingId(null);
     setVendorCode("");
     setName("");
-    setPhone("");
-    setWhatsapp("");
     setEmail("");
+    setWhatsapp("");
     setLocation("");
   }
 
@@ -83,9 +79,8 @@ export default function AdminVendorsPage() {
       body: JSON.stringify({
         vendorCode: vendorCode.toUpperCase(),
         name,
-        phone,
+        email,
         whatsapp,
-        email: email || null,
         location: location || null,
       }),
     });
@@ -123,9 +118,9 @@ export default function AdminVendorsPage() {
       key: "contacts",
       header: "Contacts",
       render: (r) => (
-        <div className="tabular-nums-mono text-xs">
-          <p>Tel: {r.phone}</p>
-          <p>WA: {r.whatsapp}</p>
+        <div className="text-xs">
+          <p>{r.email ?? "—"}</p>
+          <p className="tabular-nums-mono text-muted-foreground">WA: {r.whatsapp}</p>
         </div>
       ),
     },
@@ -216,10 +211,9 @@ export default function AdminVendorsPage() {
           required
         />
         <Input placeholder="Full Name" value={name} onChange={(e) => setName(e.target.value)} required />
-        <Input placeholder="Phone (+1-...)" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+        <Input placeholder="Email (desk@vendor.com)" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <Input placeholder="WhatsApp (+1-...)" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} required />
-        <Input placeholder="Email (optional)" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <div className="flex gap-2">
+        <div className="flex gap-2 md:col-span-2">
           <Input placeholder="Location (optional)" value={location} onChange={(e) => setLocation(e.target.value)} />
           <Button type="submit">
             <Plus className="h-4 w-4" />

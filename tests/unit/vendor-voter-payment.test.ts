@@ -15,11 +15,10 @@ const migration6 = fs.readFileSync(
 );
 
 describe("Phase 08 Vendor, Voter ID & Payment Schemas", () => {
-  it("validates vendor_code and optional email without login fields", () => {
+  it("validates vendor_code, email and whatsapp without login fields", () => {
     const v = vendorSchema.parse({
       vendorCode: "vnd-001",
       name: "Authorized Vendor",
-      phone: "+1-555-0101",
       whatsapp: "+1-555-0101",
       email: "desk@example.com",
     });

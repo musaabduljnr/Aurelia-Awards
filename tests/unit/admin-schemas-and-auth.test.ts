@@ -13,7 +13,7 @@ describe("Admin validation schemas", () => {
     const parsed = vendorSchema.parse({
       vendorCode: "VND-099",
       name: "Authorized Desk",
-      phone: "+1-555-0199",
+      email: "desk@example.com",
       whatsapp: "+1-555-0199",
     });
     expect(parsed.isActive).toBe(true);

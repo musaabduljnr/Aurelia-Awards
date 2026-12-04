@@ -7,7 +7,7 @@ export async function listActiveVendors(): Promise<Vendor[]> {
   const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
     .from("vendors")
-    .select("id, name, phone, whatsapp, location, is_active")
+    .select("id, name, email, whatsapp, location, is_active")
     .eq("is_active", true)
     .order("name", { ascending: true });
 
@@ -18,7 +18,7 @@ export async function listActiveVendors(): Promise<Vendor[]> {
   return (data ?? []).map((row) => ({
     id: row.id,
     name: row.name,
-    phone: row.phone,
+    email: row.email,
     whatsapp: row.whatsapp,
     location: row.location,
     isActive: row.is_active,

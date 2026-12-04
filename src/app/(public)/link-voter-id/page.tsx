@@ -70,8 +70,9 @@ export default async function LinkVoterIdPage() {
                   <p className="font-semibold text-foreground">{v.name}</p>
                   {v.location && <p className="text-xs text-muted-foreground">{v.location}</p>}
                 </div>
-                <div className="tabular-nums-mono text-xs text-muted-foreground">
-                  Phone: {v.phone} · WhatsApp: {v.whatsapp}
+                <div className="text-xs text-muted-foreground">
+                  {v.email ? `Email: ${v.email} · ` : ""}
+                  <span className="tabular-nums-mono">WhatsApp: {v.whatsapp}</span>
                 </div>
               </div>
             ))}

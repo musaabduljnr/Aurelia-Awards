@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, X, ShieldAlert } from "lucide-react";
+import { Mail, MessageCircle, X, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Vendor } from "@/types/domain.types";
 
@@ -86,17 +86,21 @@ export function VendorContactModal({
                     {vendor.location && (
                       <p className="text-xs text-muted-foreground">{vendor.location}</p>
                     )}
-                    <p className="tabular-nums-mono mt-1 text-xs text-muted-foreground">
-                      {vendor.phone}
-                    </p>
+                    {vendor.email && (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {vendor.email}
+                      </p>
+                    )}
                   </div>
                   <div className="flex gap-2">
-                    <a href={`tel:${vendor.phone}`}>
-                      <Button variant="outline" size="sm">
-                        <Phone className="h-3.5 w-3.5" />
-                        Call
-                      </Button>
-                    </a>
+                    {vendor.email && (
+                      <a href={`mailto:${vendor.email}`}>
+                        <Button variant="outline" size="sm">
+                          <Mail className="h-3.5 w-3.5" />
+                          Email
+                        </Button>
+                      </a>
+                    )}
                     <a
                       href={`https://wa.me/${whatsappDigits}`}
                       target="_blank"
